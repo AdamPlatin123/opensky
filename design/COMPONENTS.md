@@ -105,6 +105,10 @@ The same sheet with a heading, one or two sentences and two buttons. For anythin
 
 ## Reply
 
+A finished answer has a copy action and a larger reading layout. Expanding keeps the same content and scroll container. See `bar-tasks-reading`.
+
+The optional Tasks sheet opens from the idle bar with the history button or Ctrl/Cmd+J. Drafts require Send. Only opt-in typed requests and final results are kept, for up to 12 tasks in this window. Switching off clears them. Esc returns to the prompt. See `bar-tasks`, `bar-tasks-saved` and `bar-tasks-draft`.
+
 `.long` · see `bar-reply`, `bar-long`
 
 `label` at 1.45 line height. Bold only for the answer itself. Lists and paragraphs are 10 apart. Grows to 262 high, then scrolls. If the answer is about something visible, ring it on the screen at the same time. Text can be selected and copied. Links open in the browser after showing where they go.

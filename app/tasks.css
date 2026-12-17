@@ -1,0 +1,291 @@
+.desk {
+  --frost: color-mix(in srgb, var(--color-ice) 14%, transparent);
+  --mint: color-mix(in srgb, var(--color-ok) 12%, transparent);
+  --gold: color-mix(in srgb, var(--color-warn) 12%, transparent);
+  font-size: var(--size-label);
+  text-align: left;
+}
+.desk .vista {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(
+    108deg,
+    var(--color-well) 2%,
+    var(--color-surface-top) 46%,
+    var(--color-indigo)
+  );
+  border-radius: var(--radius-tile);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  padding: 17px 16px 18px;
+}
+.desk .vista::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    circle at calc(100% - 64px) 38%,
+    var(--color-glow),
+    transparent 27%
+  );
+}
+.desk .vista svg {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  height: 100%;
+  width: 60%;
+  z-index: -1;
+}
+.desk h2 {
+  font-size: var(--size-title);
+  letter-spacing: -0.025em;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.desk .model {
+  display: block;
+  margin-top: 5px;
+  color: var(--color-text-2);
+  font-size: var(--size-caption);
+  max-width: 68%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.desk h3,
+.desk .meta,
+.desk .save,
+.desk .tools,
+.desk .tiles,
+.desk .tile,
+.desk summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.desk h3 {
+  font-size: var(--size-label);
+  font-weight: 600;
+  margin: 17px 0 9px;
+}
+.desk kbd,
+.desk .meta,
+.desk .sub,
+.desk .tools,
+.desk .steps {
+  font-size: var(--size-caption);
+  font-weight: 400;
+  color: var(--color-text-2);
+}
+.desk kbd {
+  font: inherit;
+  color: var(--color-text-3);
+  font-size: var(--size-caption);
+  font-weight: 400;
+  margin-left: auto;
+}
+.desk .tiles {
+  align-items: stretch;
+}
+.desk .tile {
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.32;
+  min-width: 0;
+  padding: 12px 5px;
+  overflow-wrap: anywhere;
+  font-weight: 550;
+  font-size: var(--size-caption);
+  border-radius: var(--radius-tile);
+  background: var(--frost);
+}
+.desk .tile:nth-child(2) {
+  background: var(--mint);
+}
+.desk .tile:nth-child(3) {
+  background: var(--gold);
+}
+.desk svg.i {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.desk .tile svg.i {
+  width: 21px;
+  height: 21px;
+  color: var(--color-ice);
+}
+.desk .tile:nth-child(2) svg.i {
+  color: var(--color-ok);
+}
+.desk .tile:nth-child(3) svg.i {
+  color: var(--color-warn);
+}
+.desk .save,
+.desk details {
+  background: var(--color-well);
+  border-radius: var(--radius-tile);
+}
+.desk .save {
+  padding: 14px;
+  width: 100%;
+  gap: 12px;
+  margin-top: 16px;
+  text-align: left;
+}
+.desk .save > svg {
+  color: var(--color-text-2);
+}
+.desk .sub {
+  display: block;
+  margin-top: 4px;
+  line-height: 1.5;
+}
+.desk .track {
+  width: 34px;
+  flex: none;
+  padding: 3px;
+  background: var(--color-off);
+  border-radius: var(--radius-card);
+  margin-left: auto;
+}
+.desk .track::after {
+  display: block;
+  content: "";
+  height: 14px;
+  width: 14px;
+  border-radius: var(--radius-small);
+  background: var(--color-text);
+}
+.desk [aria-checked="true"] .track {
+  background: var(--color-accent);
+}
+.desk [aria-checked="true"] .track::after {
+  margin-left: auto;
+}
+.desk details + details {
+  margin-top: 6px;
+}
+.desk summary {
+  padding: 11px 13px;
+  cursor: pointer;
+  list-style: none;
+  border-radius: inherit;
+}
+.desk .state {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  background: var(--color-ok);
+  border-radius: var(--radius-pill);
+}
+.desk .pending {
+  background: var(--color-warn);
+}
+.desk .subject {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.desk .meta,
+#elapsed {
+  font-variant-numeric: tabular-nums;
+}
+.desk details[open] > summary svg {
+  transform: rotate(90deg);
+}
+.desk .answer {
+  padding: 0 14px 13px;
+}
+.desk .question {
+  font-size: var(--size-caption);
+  color: var(--color-text-2);
+  user-select: text;
+  overflow-wrap: anywhere;
+  margin-bottom: 8px;
+}
+.desk .result {
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  user-select: text;
+  white-space: pre-wrap;
+}
+.desk .steps {
+  padding-left: 20px;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+.desk .tools {
+  margin-top: 12px;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.desk .tools button {
+  background: var(--color-fill);
+  padding: 7px 10px;
+  border-radius: var(--radius-control);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text);
+}
+.desk .tools button:first-child {
+  margin-right: auto;
+}
+.desk .tile:hover,
+.desk .save:hover,
+.desk summary:hover,
+.desk .tools button:hover {
+  box-shadow: inset 0 0 0 1px var(--color-outline);
+}
+.desk .tip {
+  color: var(--color-warn);
+  font-size: var(--size-caption);
+  margin: 9px 0 0;
+}
+.desk button:disabled {
+  opacity: 0.65;
+}
+#elapsed {
+  color: var(--color-text-2);
+  font-size: var(--size-caption);
+}
+@media (forced-colors: active) {
+  .desk button,
+  .desk .track,
+  .desk .track::after,
+  .desk .state {
+    border: 1px solid ButtonText;
+  }
+  .desk .vista svg {
+    display: none;
+  }
+}
+
+.desk.reader .tools {
+  margin-top: 10px;
+  border-top: 1px solid var(--color-line);
+  padding-top: 9px;
+}
+#sheet:has(> .reader:not([hidden])) > .reply {
+  max-height: 210px;
+}
+#sheet:has(> .reader.expanded:not([hidden])) > .reply {
+  max-height: 440px;
+  font-size: var(--size-lead);
+  line-height: 1.65;
+  padding-top: 9px;
+}
+.reply .heading {
+  color: var(--color-ice);
+  font-weight: 650;
+}
+.desk .steps time {
+  color: var(--color-ice);
+  font-variant-numeric: tabular-nums;
+  margin-right: 8px;
+}

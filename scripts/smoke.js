@@ -615,6 +615,48 @@ app
       "innerWidth === 240 && innerHeight === 42 && document.activeElement === input",
     );
     console.log("Compact bar, long reply and settings round trip passed");
+    // Tasks only fills the input. Keep history off until explicitly enabled.
+    const tasksKey =
+      'document.onkeydown(new KeyboardEvent("keydown", {key:"j",ctrlKey:true}))';
+    await run(tasksKey);
+    await check(
+      'innerWidth === 456 && document.querySelector(".save").getAttribute("aria-checked")==="false"',
+    );
+    await run('document.querySelector(".tile").click()');
+    await check('input.value && $("sheet").hidden && mode==="idle" && !busy');
+    await run(tasksKey);
+    await check('document.querySelector(".tile").disabled');
+    await run(
+      'document.querySelector(".save").click();input.value="";refresh()',
+    );
+    await run(tasksKey);
+    await run('tasks.begin("Test <b>");');
+    bar.webContents.send("ui", "status", "Reading");
+    await check(
+      '!$("elapsed").hidden && !$("stop").hidden && $("tasks").hidden',
+    );
+    bar.webContents.send("ui", "end", {
+      kind: "reply",
+      text: "## Test\n- <img src=x>",
+    });
+    await check('!!document.querySelector(".reader:not([hidden])")');
+    await run('document.querySelector(".expand").click()');
+    await check(
+      'innerWidth===456 && !!document.querySelector(".reply .heading")',
+    );
+    await run(tasksKey);
+    await check(
+      'document.querySelector(".desk .result").textContent.includes("<img") && !document.querySelector(".desk img")',
+    );
+    await run('document.querySelector(".save").click()');
+    await check('!document.querySelector(".desk details")');
+    await run(tasksKey);
+    await check('!!document.querySelector(".reader.expanded")');
+    await run('over=false;closeSheet();show("idle")');
+    await check("innerWidth===240 && innerHeight===42");
+    console.log(
+      "Task drafts, elapsed time, opt-in history and wide reading passed",
+    );
     await send("label مرحبًا");
     await check('said === "Done"');
     await waitForLabel("مرحبًا");

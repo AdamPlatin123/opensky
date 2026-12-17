@@ -2,13 +2,13 @@
 
 # Every screen
 
-99 screens. Open [the prototype](prototype.html) in a browser to use them, or add a name to its address to go straight to one, such as `prototype.html#ask-send`. [FLOWS.md](FLOWS.md) explains the order, and [DESIGN.md](../DESIGN.md) the rules.
+103 screens. Open [the prototype](prototype.html) in a browser to use them, or add a name to its address to go straight to one, such as `prototype.html#ask-send`. [FLOWS.md](FLOWS.md) explains the order, and [DESIGN.md](../DESIGN.md) the rules.
 
 - [Setup](#setup) (8)
 - [Choose your AI](#choose-your-ai) (15)
 - [Permissions](#permissions) (5)
 - [Practice](#practice) (5)
-- [The bar](#the-bar) (10)
+- [The bar](#the-bar) (14)
 - [Asking first](#asking-first) (8)
 - [On screen marks](#on-screen-marks) (4)
 - [Settings](#settings) (16)
@@ -266,6 +266,30 @@
 `bar-long` · Grows to a limit, then scrolls.
 
 <img src="screens/bar-long.jpg" width="500" alt="Long reply" />
+
+### Tasks
+
+`bar-tasks` · Suggestions only draft. The list starts off.
+
+<img src="screens/bar-tasks.jpg" width="500" alt="Tasks" />
+
+### Recent tasks
+
+`bar-tasks-saved` · Read, copy or edit a typed request. Switching off clears the list.
+
+<img src="screens/bar-tasks-saved.jpg" width="500" alt="Recent tasks" />
+
+### Unfinished draft
+
+`bar-tasks-draft` · Nothing replaces an unfinished prompt.
+
+<img src="screens/bar-tasks-draft.jpg" width="500" alt="Unfinished draft" />
+
+### Wide reply
+
+`bar-tasks-reading` · Read the whole answer, copy or collapse it.
+
+<img src="screens/bar-tasks-reading.jpg" width="500" alt="Wide reply" />
 
 ### Recording
 

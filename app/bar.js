@@ -6,7 +6,8 @@ $("gear").append(draw("gear"));
 $("go").append(draw("mic"));
 $("stop").append(draw("stop"));
 
-let prefs,
+let tasks,
+  prefs,
   // What the bar is doing. Only the main process changes it, except for a
   // voice session that is starting here.
   mode = "idle",
@@ -35,13 +36,19 @@ let size = { width: 240, height: 42 },
   shrink;
 const measure = document.createElement("canvas").getContext("2d");
 function wantedWidth() {
+  if ($("sheet").dataset.kind === "tasks" || tasks?.expanded())
+    return Math.min(456, screen.availWidth || 456);
   if (!$("sheet").hidden || !$("settings").hidden) return 352;
   if (mode === "idle" && (!hint || input.value))
     return over || input.value ? 320 : 240;
   if (mode === "listening" && !said) return 190;
   const style = getComputedStyle(input);
   measure.font = style.font || style.fontSize + " sans-serif";
-  const extra = { listening: 180, paused: 88 + $("carry").offsetWidth };
+  const extra = {
+    listening: 180,
+    paused: 88 + $("carry").offsetWidth,
+    working: 162,
+  };
   return Math.min(
     400,
     Math.max(
@@ -111,6 +118,7 @@ function refresh() {
   $("go").setAttribute("aria-label", $("go").title);
   if (mode === "listening") wave.start();
   else wave.stop();
+  tasks?.refresh();
   fit();
 }
 function show(next, text = "") {
@@ -171,8 +179,12 @@ function reply(text) {
       continue;
     }
     list = null;
-    const plain = line.trim().replace(/^#{1,6}\s+/, "");
-    if (plain) node.append(h("p", null, ...inline(plain)));
+    const trimmed = line.trim();
+    const plain = trimmed.replace(/^#{1,6}\s+/, "");
+    if (plain)
+      node.append(
+        h(plain === trimmed ? "p" : "p.heading", null, ...inline(plain)),
+      );
   }
   return node;
 }
@@ -181,7 +193,7 @@ function reply(text) {
 function showReply(text) {
   const next = reply(text);
   const current = document.querySelector("#sheet .reply");
-  if (!current) return openSheet("reply", next);
+  if (!current) return openSheet("reply", next, tasks?.reader(text));
   const top = current.scrollTop;
   const focused = current.contains(document.activeElement);
   current.lang = next.lang;
@@ -195,6 +207,7 @@ function showReply(text) {
   if (focused && !current.contains(document.activeElement))
     current.focus({ preventScroll: true });
   current.scrollTop = top;
+  tasks?.updateReader(text);
   refresh();
 }
 // A problem or a decision. The main process sends the words and names the
@@ -358,6 +371,7 @@ $("command").onsubmit = async (e) => {
   if (input.value.trim()) {
     clearTimeout(startErrorTimer);
     closeSheet();
+    tasks?.begin(input.value);
     sky.send("command", input.value);
     input.value = "";
     refresh();
@@ -373,6 +387,7 @@ let starting;
 let startErrorTimer;
 async function beginVoice(automatic = false) {
   if (starting === version) return;
+  tasks?.dismiss();
   clearTimeout(startErrorTimer);
   const requested = (starting = version);
   try {
@@ -390,6 +405,7 @@ async function beginVoice(automatic = false) {
 $("stop").onclick = () => sky.send("stop");
 $("carry").onclick = () => sky.send("next", "carry");
 document.onkeydown = (e) => {
+  if (!e.isComposing && tasks?.shortcut(e)) return;
   if (e.isComposing || e.key !== "Escape") return;
   if (!$("settings").hidden) settingsBack();
   else if (!$("sheet").hidden) {
@@ -488,6 +504,7 @@ function record(seconds) {
   recordTimer = setInterval(tick, 500);
 }
 sky.on("ui", async (name, data) => {
+  tasks?.event(name, data);
   switch (name) {
     case "prefs":
       applyPrefs(data);

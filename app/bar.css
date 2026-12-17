@@ -80,6 +80,9 @@
 #carry {
   white-space: nowrap;
 }
+#tasks[aria-expanded="true"] {
+  background: var(--color-accent);
+}
 
 #sheet,
 #settings {

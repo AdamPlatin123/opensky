@@ -215,6 +215,7 @@ Checked in December 2026 against the earlier app and the first version of this p
 
 | Part | In the app today | Still needed |
 | --- | --- | --- |
+| Tasks, expanded replies and a session list | Windows prototype, off by default for history | Try on macOS and Linux |
 | The new look, on every screen | Yes | Test on real Windows and Linux desktops. New pictures for the README |
 | Built-in speech on Mac and Windows | Yes | Test on a real Windows PC. Linux |
 | Setup with voice first and practice | Yes | – |

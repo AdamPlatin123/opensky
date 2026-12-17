@@ -165,7 +165,8 @@ Stop works from every state and goes straight to Idle.
 | Paused | The person moves the mouse or types | **Carry on** or Stop | `bar-paused` |
 | Recording | They asked to record | Time’s up or Stop | `bar-recording` |
 | Done | It worked and there’s nothing to say | After 2 seconds | `bar-done` |
-| Reply | There’s an answer | They ask again or hide it | `bar-reply`, `bar-long` |
+| Tasks | Open from the idle bar | Draft, review or turn the list off and erase it | `bar-tasks`, `bar-tasks-saved`, `bar-tasks-draft` |
+| Reply | There’s an answer | They ask again, expand, copy or hide it | `bar-reply`, `bar-long`, `bar-tasks-reading` |
 
 ### Asking first
 

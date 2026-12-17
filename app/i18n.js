@@ -329,6 +329,31 @@ const korean = {
   "The local model isn’t part of this version of Opensky.":
     "이 버전의 Opensky에는 로컬 모델이 포함되어 있지 않습니다.",
   "I couldn’t locate that control.": "해당 항목을 찾을 수 없습니다.",
+  Tasks: "작업",
+  Expand: "확대",
+  Collapse: "축소",
+  Progress: "진행 내역",
+  Copy: "복사",
+  Copied: "복사됨",
+  "Edit prompt": "다시 편집",
+  "Select the result to copy it manually.": "결과를 선택해 직접 복사하세요.",
+  "Keep tasks until quit": "종료할 때까지 작업 유지",
+  "Turn off to clear the list.": "끄면 목록이 지워집니다.",
+  "Keep the last 12 typed prompts and results in memory. Off by default.":
+    "최근 입력한 요청과 결과 12개를 메모리에 보관합니다. 기본값은 꺼짐입니다.",
+  "Start a draft": "초안 시작",
+  Summarize: "요약",
+  "List to-dos": "할 일 정리",
+  Translate: "번역",
+  "Summarize the current page in three points.":
+    "현재 페이지를 세 가지로 요약해 줘.",
+  "List the tasks, owners and due dates visible on screen.":
+    "화면의 할 일, 담당자, 기한을 정리해 줘.",
+  "Translate the selected text into English.":
+    "선택한 텍스트를 한국어로 번역해 줘.",
+  "Finish your draft before starting another.":
+    "작성 중인 초안을 먼저 마무리하세요.",
+  "Recent tasks": "최근 작업",
   "Ask a follow-up…": "이어서 질문하기…",
   Send: "보내기",
   "That didn’t work": "잘되지 않았습니다",
@@ -1044,6 +1069,30 @@ const simplifiedChinese = {
   "The local model isn’t part of this version of Opensky.":
     "此版本的 Opensky 不包含本地模型。",
   "I couldn’t locate that control.": "找不到该控件。",
+  Tasks: "任务工作台",
+  Expand: "展开阅读",
+  Collapse: "收起",
+  Progress: "过程",
+  Copy: "复制",
+  Copied: "已复制",
+  "Edit prompt": "再次编辑",
+  "Select the result to copy it manually.": "请选择结果文字，手动复制。",
+  "Keep tasks until quit": "保留任务至退出应用",
+  "Turn off to clear the list.": "关闭开关会立即清空记录。",
+  "Keep the last 12 typed prompts and results in memory. Off by default.":
+    "仅在内存中保留最近 12 条文字指令和结果，默认关闭。",
+  "Start a draft": "快速起草",
+  Summarize: "概括页面",
+  "List to-dos": "提取待办",
+  Translate: "翻译选文",
+  "Summarize the current page in three points.":
+    "请用三点概括当前页面的主要内容。",
+  "List the tasks, owners and due dates visible on screen.":
+    "请列出屏幕中的待办事项、负责人和截止日期。",
+  "Translate the selected text into English.": "请把选中的文字翻译成简体中文。",
+  "Finish your draft before starting another.":
+    "输入框中有草稿，发送或清空后可再次起草。",
+  "Recent tasks": "最近任务",
   "Ask a follow-up…": "继续提问…",
   Send: "发送",
   "That didn’t work": "没有成功",
@@ -1799,6 +1848,30 @@ const traditionalChinese = {
   "The local model isn’t part of this version of Opensky.":
     "此版本的 Opensky 不包含本機模型。",
   "I couldn’t locate that control.": "找不到該控制項。",
+  Tasks: "任務工作台",
+  Expand: "展開閱讀",
+  Collapse: "收合",
+  Progress: "過程",
+  Copy: "拷貝",
+  Copied: "已拷貝",
+  "Edit prompt": "再次編輯",
+  "Select the result to copy it manually.": "請選取結果文字並手動拷貝。",
+  "Keep tasks until quit": "保留任務直到結束應用程式",
+  "Turn off to clear the list.": "關閉開關會立即清除紀錄。",
+  "Keep the last 12 typed prompts and results in memory. Off by default.":
+    "只在記憶體保留最近 12 筆文字指令和結果，預設關閉。",
+  "Start a draft": "快速起草",
+  Summarize: "摘要頁面",
+  "List to-dos": "整理待辦",
+  Translate: "翻譯選文",
+  "Summarize the current page in three points.":
+    "請用三點摘要目前頁面的主要內容。",
+  "List the tasks, owners and due dates visible on screen.":
+    "請列出螢幕中的待辦事項、負責人和截止日期。",
+  "Translate the selected text into English.": "請將選取的文字翻譯成繁體中文。",
+  "Finish your draft before starting another.":
+    "輸入框中有草稿，送出或清空後可再次起草。",
+  "Recent tasks": "最近任務",
   "Ask a follow-up…": "繼續提問…",
   Send: "傳送",
   "That didn’t work": "沒有成功",
