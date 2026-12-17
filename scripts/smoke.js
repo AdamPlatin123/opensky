@@ -241,6 +241,17 @@ app
       await check("innerWidth === 352 && innerHeight <= 297");
       await run('$("settings").scrollTop = $("settings").scrollHeight');
       assert(await run('$("settings").scrollTop > 0'));
+      // Each Back step returns to the row that opened that page.
+      const top = await run('$("settings").scrollTop');
+      await run(row("More") + ".click()");
+      await run(row("Instructions") + ".click()");
+      await run('$("settings").querySelector(".head button").click()');
+      assert(await run("document.activeElement === " + row("Instructions")));
+      await run(
+        'document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }))',
+      );
+      assert(await run("document.activeElement === " + row("More")));
+      assert.equal(await run('$("settings").scrollTop'), top);
     } finally {
       screen.getDisplayMatching = matchDisplay;
       await run("setRoom(); fit()");
