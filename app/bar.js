@@ -176,6 +176,27 @@ function reply(text) {
   }
   return node;
 }
+// Keep the scroll container and unchanged paragraphs while the answer grows.
+// Replacing the sheet on each update drops keyboard focus and text selection.
+function showReply(text) {
+  const next = reply(text);
+  const current = document.querySelector("#sheet .reply");
+  if (!current) return openSheet("reply", next);
+  const top = current.scrollTop;
+  const focused = current.contains(document.activeElement);
+  current.lang = next.lang;
+  let index = 0;
+  for (const child of [...next.children]) {
+    const old = current.children[index++];
+    if (!old) current.append(child);
+    else if (!old.isEqualNode(child)) old.replaceWith(child);
+  }
+  while (current.children.length > index) current.lastChild.remove();
+  if (focused && !current.contains(document.activeElement))
+    current.focus({ preventScroll: true });
+  current.scrollTop = top;
+  refresh();
+}
 // A problem or a decision. The main process sends the words and names the
 // action behind each button. Nothing here can approve anything.
 function notice({ title, text, left, right, progress }) {
@@ -221,10 +242,8 @@ function finish({ kind, text, notice: problem }) {
     return refresh();
   }
   if (kind === "reply") {
-    const at = document.querySelector(".reply")?.scrollTop || 0;
     show(voice ? "listening" : "idle");
-    openSheet("reply", reply(text));
-    $("sheet").firstChild.scrollTop = at;
+    showReply(text);
     return announce(text);
   }
   show("done", text);
@@ -502,11 +521,9 @@ sky.on("ui", async (name, data) => {
     case "answering": {
       clearTimeout(startErrorTimer);
       // A reply that is still being written.
-      const at = document.querySelector(".reply")?.scrollTop || 0;
       mode = "working";
       said = tr("Answering");
-      openSheet("reply", reply(data));
-      $("sheet").firstChild.scrollTop = at;
+      showReply(data);
       break;
     }
     case "partial":

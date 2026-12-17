@@ -559,14 +559,38 @@ app
     );
     // Streaming replies send the full text so far, then the final answer.
     // Neither moves the place someone is reading.
-    const reading = await run(`${reply}.scrollTop = 40; ${reply}.scrollTop`);
+    const reading = await run(
+      `${reply}.focus(); ${reply}.scrollTop = 40; ${reply}.scrollTop`,
+    );
     bar.webContents.send("ui", "answering", "مرحبا ".repeat(260));
     await check(`mode === "working" && ${reply}.scrollTop === ${reading}`);
+    assert(
+      await run(`document.activeElement === ${reply}`),
+      "Streaming lost keyboard focus",
+    );
     bar.webContents.send("ui", "end", {
       kind: "reply",
       text: "مرحبا ".repeat(300),
     });
     await check(`mode === "idle" && ${reply}.scrollTop === ${reading}`);
+    assert(
+      await run(`document.activeElement === ${reply}`),
+      "Completion lost keyboard focus",
+    );
+    const lead = "See https://example.org first.";
+    bar.webContents.send("ui", "answering", lead);
+    await check(`${reply}.querySelector("a") !== null`);
+    await run(`${reply}.querySelector("a").focus()`);
+    bar.webContents.send("ui", "answering", lead + "\nMore");
+    await check(`${reply}.textContent.endsWith("More")`);
+    assert(await run(`document.activeElement === ${reply}.querySelector("a")`));
+    await run(`getSelection().selectAllChildren(${reply}.firstChild)`);
+    bar.webContents.send("ui", "end", {
+      kind: "reply",
+      text: lead + "\nMore details",
+    });
+    await check(`mode === "idle" && ${reply}.textContent.endsWith("details")`);
+    assert.equal(await run("getSelection().toString()"), lead);
     // Replies are data. They can't bring markup or run anything.
     await run(
       'finish({ kind: "reply", text: "<img src=x onerror=alert(1)> **Safe** [a](javascript:alert(1))" })',
