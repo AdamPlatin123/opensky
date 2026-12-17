@@ -124,9 +124,15 @@ Opensky uses NSIS and ZIP for Windows. The packaging tool also declares a peer f
 
 These checks cover known npm advisories and package integrity. They cannot establish that all code is safe. They do not audit external model servers, downloaded weights or services you connect to Opensky.
 
+## Mac permissions
+
+macOS ties each permission to an app’s ID and signature. Release builds share both, so an update keeps its permissions. A build from source used to have the same ID with another signature. System Settings could then show Opensky switched on while macOS refused it. `npm run pack` now builds **Opensky Dev** with its own ID.
+
+To repair an old entry, Opensky runs Apple’s `tccutil reset` when you press the button for a permission that’s off. It does this at most once per permission each time it runs, only in an installed app and only for its own ID. This removes Opensky’s entry. It never grants access. You still decide in the macOS window or in System Settings.
+
 ## Update checks
 
-**Check for Updates** asks GitHub for public releases. The request contains no commands, settings, API keys, screenshots or audio. GitHub receives your IP address. If you opt into daily checks, Opensky also checks shortly after launch and every 24 hours while running.
+**Check for Updates** asks GitHub for public releases. The request contains no commands, settings, API keys, screenshots or audio. GitHub receives your IP address. The installed app can also check shortly after launch and every 24 hours while running. Before the first of these checks, a message in the bar names GitHub and offers **Keep on** or **Turn off**. Nothing is sent until you choose, and Opensky asks again later if you don’t. If you already chose in an earlier version, that choice stays and there’s no message. Change it under **Settings → More → Updates → Check every day**.
 
 Opensky asks before downloading a package and before restarting. The updater checks the file against the SHA-512 digest in the release metadata. Mac updates also require a valid app signature. The Linux AppImage and its digest come from the same GitHub release, so this check alone cannot protect against a compromised release account.
 

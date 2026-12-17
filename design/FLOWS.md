@@ -264,6 +264,7 @@ After any of these, the original request is kept, so nobody has to say it again.
 
 | Step | Opensky | Screen |
 | --- | --- | --- |
+| They open the bar after setup, or after updating from 0.8.0 | Says that it checks GitHub once a day, before the first check. **Keep on** or **Turn off**. Not answered: no checks, and it asks again later | `update-daily` |
 | There’s a new version | Downloads it quietly. Shown only if they asked to check | `update-getting` |
 | It’s ready | **Restart** or **Later**. Never restarts by itself | `update-ready` |
 | They choose Later | Installs it the next time Opensky quits | |

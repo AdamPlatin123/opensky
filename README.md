@@ -49,7 +49,7 @@
 
 ### Updates
 
-If you’re on Windows 0.6.0, quit Opensky from the tray and run the latest installer once. On Windows, Mac and Linux AppImage, choose **Check for Updates** from the tray or **Settings → Preferences**. Opensky asks before downloading and again before restarting. To hear about new releases automatically, turn on **Check GitHub daily for updates**.
+If you’re on Windows 0.6.0, quit Opensky from the tray and run the latest installer once. On Windows, Mac and Linux AppImage, choose **Check for Updates** from the tray or **Settings → Preferences**. Opensky asks before downloading and again before restarting. To hear about new releases automatically, let Opensky check GitHub once a day. It asks before the first check. Change your mind under **Settings → More → Updates**.
 
 Keep the AppImage in a folder you can write to. The Linux archive and source builds open the release page for manual updates.
 

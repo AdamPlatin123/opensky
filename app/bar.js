@@ -234,6 +234,19 @@ function notice({ title, text, left, right, progress }) {
   );
   announce(title + ". " + text);
 }
+// Something to say when the bar has nothing else to show. It never covers a
+// reply, a problem or Settings, and never interrupts listening.
+let offered,
+  settled = false;
+function offer(data = offered) {
+  offered = data;
+  if (!data || !settled) return;
+  if (voice || busy || starting !== undefined || mode !== "idle") return;
+  if (!$("settings").hidden || !$("sheet").hidden || input.value.trim()) return;
+  offered = undefined;
+  notice(data);
+  $("sheet").dataset.kind = "offer";
+}
 function fail(e) {
   notice({
     title: tr("That didn’t work"),
@@ -389,6 +402,7 @@ async function beginVoice(automatic = false) {
   if (starting === version) return;
   tasks?.dismiss();
   clearTimeout(startErrorTimer);
+  if ($("sheet").dataset.kind === "offer") closeSheet();
   const requested = (starting = version);
   try {
     await startVoice(automatic);
@@ -409,7 +423,9 @@ document.onkeydown = (e) => {
   if (e.isComposing || e.key !== "Escape") return;
   if (!$("settings").hidden) settingsBack();
   else if (!$("sheet").hidden) {
-    if ($("sheet").dataset.kind === "notice") sky.send("next", "dismiss");
+    const { kind } = $("sheet").dataset;
+    if (kind === "notice") sky.send("next", "dismiss");
+    if (kind === "offer") sky.send("next", "daily:later");
     closeSheet();
     refresh();
   } else sky.send("hide");
@@ -560,6 +576,9 @@ sky.on("ui", async (name, data) => {
       if (!busy && ["working", "recording", "waiting"].includes(mode))
         show(voice ? "listening" : "idle");
       refresh();
+      break;
+    case "offer":
+      offer(data);
       break;
     case "update":
       // Progress stays where it is. Closing it doesn't stop the download.

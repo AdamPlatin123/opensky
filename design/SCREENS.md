@@ -2,7 +2,7 @@
 
 # Every screen
 
-103 screens. Open [the prototype](prototype.html) in a browser to use them, or add a name to its address to go straight to one, such as `prototype.html#ask-send`. [FLOWS.md](FLOWS.md) explains the order, and [DESIGN.md](../DESIGN.md) the rules.
+104 screens. Open [the prototype](prototype.html) in a browser to use them, or add a name to its address to go straight to one, such as `prototype.html#ask-send`. [FLOWS.md](FLOWS.md) explains the order, and [DESIGN.md](../DESIGN.md) the rules.
 
 - [Setup](#setup) (8)
 - [Choose your AI](#choose-your-ai) (15)
@@ -14,7 +14,7 @@
 - [Settings](#settings) (16)
 - [Menus](#menus) (6)
 - [When something is off](#when-something-is-off) (14)
-- [Updates](#updates) (2)
+- [Updates](#updates) (3)
 - [Windows](#windows) (6)
 
 ## Setup
@@ -608,6 +608,12 @@
 <img src="screens/off-protected.jpg" width="500" alt="Protected window" />
 
 ## Updates
+
+### Daily checks
+
+`update-daily` · Names GitHub before Opensky contacts it for the first time.
+
+<img src="screens/update-daily.jpg" width="500" alt="Daily checks" />
 
 ### Downloading
 

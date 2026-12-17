@@ -4047,6 +4047,15 @@
                   '<div class="up1"><i style="width:42%"></i></div>',
                 ),
               ),
+            checks: () =>
+              dock(
+                note(
+                  "Opensky checks for updates",
+                  "Once a day, it asks GitHub if there’s a new version. GitHub sees your internet address, but nothing you say or do.",
+                  b1("Turn off", 'data-checks="off"') +
+                    b2("Keep on", 'data-checks="on"'),
+                ),
+              ),
             update: () =>
               dock(
                 note(
@@ -5349,6 +5358,10 @@
           S.where = b.dataset.w;
           return V.daily("settings");
         }
+        if (b.dataset.checks) {
+          S.set.daily = b.dataset.checks === "on";
+          return V.daily("idle");
+        }
         if (b.dataset.m) return V.daily(b.dataset.m);
         if (b.dataset.p) {
           const k = b.dataset.p,
@@ -6342,6 +6355,12 @@ Schedule a review for Tuesday.</div><div class="tools"><button>2 steps</button><
         [
           "Updates",
           [
+            [
+              "update-daily",
+              "Daily checks",
+              "Names GitHub before Opensky contacts it for the first time.",
+              () => mode("checks"),
+            ],
             [
               "update-getting",
               "Downloading",

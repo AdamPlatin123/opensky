@@ -391,6 +391,47 @@ app
       check(
         `$("sheet").dataset.kind === "notice" && $("sheet").innerText.includes(${JSON.stringify(text)})`,
       );
+    // GitHub is named before the first daily check. Only an answer counts, and
+    // the message never covers Settings or what someone is typing.
+    {
+      const shown = `!$("sheet").hidden && $("sheet").dataset.kind === "offer"`;
+      const { Updates } = require("../app/updates");
+      const { shouldTell } = Updates.prototype;
+      const reopen = async () => {
+        app.emit("second-instance", {}, [], "", {});
+        await wait(300);
+      };
+      await run('closeSheet();show("idle")');
+      await reopen();
+      assert(!(await run(shown)), "Only an installed app checks every day");
+      // Pretend to be an installed app that starts after setup. The real
+      // schedule still sees an app that isn't installed and stays off.
+      Updates.prototype.shouldTell = (choice) => typeof choice !== "boolean";
+      assert.equal(saved().automaticUpdates, undefined);
+      assert.equal((await prefs()).automaticUpdates, false);
+      await run('closeSheet();show("idle");openSettings()');
+      await reopen();
+      assert(!(await run(shown)), "The message covered Settings");
+      await run('closeSettings();input.value="half a request"');
+      await reopen();
+      assert(!(await run(shown)), "The message covered typing");
+      await run('input.value="";refresh()');
+      await reopen();
+      await check(shown);
+      assert.match(await run('$("sheet").innerText'), /GitHub/);
+      assert.equal(saved().automaticUpdates, undefined);
+      await run('$("sheet").querySelector(".pri").click()');
+      await check("prefs.automaticUpdates === true");
+      assert.equal(saved().automaticUpdates, true);
+      await reopen();
+      assert(!(await run(shown)), "The message came back after an answer");
+      // A leftover message can't undo a choice made since.
+      await run('sky.send("next", "daily:off")');
+      await wait(100);
+      assert.equal(saved().automaticUpdates, true);
+      Updates.prototype.shouldTell = shouldTell;
+      console.log("Daily update checks name GitHub and wait for an answer");
+    }
     const t = performance.now();
     await send("label Hello");
     await check('mode === "done" && said === "Done"');

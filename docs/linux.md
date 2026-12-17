@@ -40,7 +40,7 @@ chmod +x Opensky-0.8.0-linux-x64.AppImage
 ./Opensky-0.8.0-linux-x64.AppImage
 ```
 
-Choose **Check for Updates** in the tray or **Settings → Preferences**. You can opt into daily checks on GitHub. Opensky asks before downloading and before restarting. For the Omarchy bindings below, use the full path to the AppImage in place of `opensky`.
+Choose **Check for Updates** in the tray or **Settings → Preferences**. Opensky asks before it checks GitHub every day. Opensky asks before downloading and before restarting. For the Omarchy bindings below, use the full path to the AppImage in place of `opensky`.
 
 ### tar.gz with manual updates
 

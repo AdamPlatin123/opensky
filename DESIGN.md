@@ -210,6 +210,7 @@ Checked in December 2026 against the earlier app and the first version of this p
 | Opensky waits 24 seconds, then cancels | Nobody should come back to find something was sent |
 | Practice happens on the real desktop | Dark mode and tidying screenshots are useful, and easy to undo |
 | Opensky never restarts by itself to update | It could be in the middle of something |
+| Daily update checks start after one message that names GitHub | Most people never find the switch, and nobody should learn later that it contacted someone |
 
 ## What’s built
 

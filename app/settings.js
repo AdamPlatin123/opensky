@@ -779,8 +779,11 @@ sky
     applyPrefs(saved);
     // A login launch stays quiet: no microphone, screen or ChatGPT process
     // until the bar is opened and the person asks.
-    if (saved.wayland || saved.startedAtLogin || !saved.onboarded) return;
-    if (saved.autoListen && saved.voice) await beginVoice(true);
-    else if (saved.provider === "chatgpt") sky.send("warm");
+    if (!saved.wayland && !saved.startedAtLogin && saved.onboarded) {
+      if (saved.autoListen && saved.voice) await beginVoice(true);
+      else if (saved.provider === "chatgpt") sky.send("warm");
+    }
+    settled = true;
+    offer();
   })
   .catch(fail);
