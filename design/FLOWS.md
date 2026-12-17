@@ -257,6 +257,7 @@ Each of these says what happened, what still works and the next step. None of th
 | ChatGPT signed them out | **Sign in** | `off-signed-out` |
 | Their server stopped answering | **Try again** or **Use another AI** | `off-server` |
 | A click changed nothing | Stops rather than click twice. **Look again** | `off-unsure` |
+| An unsupported key combination | **OK** dismisses the notice. Ask for the action by name. | `off-shortcut` |
 | Windows protects the window | They do one step, then **Carry on** | `off-protected` |
 
 After any of these, the original request is kept, so nobody has to say it again.

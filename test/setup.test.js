@@ -238,6 +238,21 @@ test("the model server is private to Opensky and never goes online", () => {
   assert.ok(args.includes("--offline"));
 });
 
+test("unsupported shortcuts offer an explanation, not another execution", () => {
+  const { translate } = require("../app/i18n");
+  for (const locale of ["en", "zh-Hans", "zh-Hant", "ko"]) {
+    const page = trouble("Unsupported shortcut", {
+      connection: "chatgpt",
+      platform: "win32",
+      tr: (s, v) => translate(locale, s, v),
+    });
+    assert.equal(page.id, "shortcut");
+    assert.equal(page.left, undefined);
+    assert.equal(page.right.act, "dismiss");
+    assert.doesNotMatch(page.text, /Unsupported shortcut/);
+    if (locale === "zh-Hans") assert.match(page.title, /不支持/);
+  }
+});
 test("every problem names a way forward", () => {
   const ask = (message, connection = "chatgpt") =>
     trouble(message, { connection, platform: "darwin", tr });

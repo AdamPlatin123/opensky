@@ -698,6 +698,20 @@ app
     console.log(
       "Task drafts, elapsed time, opt-in history and wide reading passed",
     );
+    await run(tasksKey);
+    await run('document.querySelector(".rail-pin").click()');
+    await check(
+      'rail.pinned && innerWidth === 368 && !!document.querySelector(".r-queue")',
+    );
+    await run('input.value="draft";refresh();$("queue-add").click()');
+    await check(
+      '!input.value && !busy && document.querySelector(".r-title").textContent==="draft"',
+    );
+    await run(
+      'document.querySelector(".r-remove").click();document.querySelector(".r-unpin").click();over=false;refresh()',
+    );
+    await check("!rail.pinned && innerWidth===240 && innerHeight===42");
+    console.log("Right sidebar, unsent draft and restored bounds passed");
     await send("label مرحبًا");
     await check('said === "Done"');
     await waitForLabel("مرحبًا");

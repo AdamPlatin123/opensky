@@ -354,6 +354,10 @@ const korean = {
   "Pin sidebar": "사이드바 고정",
   "Add to queue": "대기열 추가",
   Tasks: "작업",
+  "That shortcut isn’t supported": "지원하지 않는 단축키입니다",
+  "Unsupported shortcut": "지원하지 않는 단축키입니다.",
+  "Check the current window, then ask for the action by name. For example, say “Refresh this page”.":
+    "현재 창을 확인한 다음 원하는 동작을 말해 주세요. 예를 들어 “이 페이지 새로 고침”이라고 하세요.",
   Expand: "확대",
   Collapse: "축소",
   Progress: "진행 내역",
@@ -1123,6 +1127,10 @@ const simplifiedChinese = {
   "Pin sidebar": "固定侧栏",
   "Add to queue": "加入队列",
   Tasks: "任务工作台",
+  "That shortcut isn’t supported": "不支持这个快捷键",
+  "Unsupported shortcut": "不支持这个快捷键。",
+  "Check the current window, then ask for the action by name. For example, say “Refresh this page”.":
+    "请先检查当前窗口，再直接描述想完成的操作，例如“刷新这个页面”。",
   Expand: "展开阅读",
   Collapse: "收起",
   Progress: "过程",
@@ -1931,6 +1939,10 @@ const traditionalChinese = {
   "Pin sidebar": "固定側欄",
   "Add to queue": "加入佇列",
   Tasks: "任務工作台",
+  "That shortcut isn’t supported": "不支援這組快速鍵",
+  "Unsupported shortcut": "不支援這組快速鍵。",
+  "Check the current window, then ask for the action by name. For example, say “Refresh this page”.":
+    "請先確認目前視窗，再說出想完成的操作，例如「重新整理這個頁面」。",
   Expand: "展開閱讀",
   Collapse: "收合",
   Progress: "過程",

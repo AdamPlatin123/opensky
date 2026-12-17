@@ -4406,6 +4406,14 @@
                     b2("Look again", 'data-m="work"'),
                 ),
               ),
+            unsupportedKey: () =>
+              dock(
+                note(
+                  "That shortcut isn’t supported",
+                  "Check the current window, then ask for the action by name. For example, say “Refresh this page”.",
+                  b2("OK", 'data-m="idle"'),
+                ),
+              ),
             elevated: () =>
               dock(
                 note(
@@ -6675,6 +6683,12 @@ Schedule a review for Tuesday.</div><div class="tools"><button>2 steps</button><
               "Nothing changed after a click",
               "Stops instead of clicking twice.",
               () => mode("unsure"),
+            ],
+            [
+              "off-shortcut",
+              "Unsupported shortcut",
+              "Explain how to rephrase the request without rerunning it.",
+              () => mode("unsupportedKey"),
             ],
             [
               "off-protected",

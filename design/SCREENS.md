@@ -2,7 +2,7 @@
 
 # Every screen
 
-107 screens. Open [the prototype](prototype.html) in a browser to use them, or add a name to its address to go straight to one, such as `prototype.html#ask-send`. [FLOWS.md](FLOWS.md) explains the order, and [DESIGN.md](../DESIGN.md) the rules.
+108 screens. Open [the prototype](prototype.html) in a browser to use them, or add a name to its address to go straight to one, such as `prototype.html#ask-send`. [FLOWS.md](FLOWS.md) explains the order, and [DESIGN.md](../DESIGN.md) the rules.
 
 - [Setup](#setup) (8)
 - [Choose your AI](#choose-your-ai) (15)
@@ -13,7 +13,7 @@
 - [On screen marks](#on-screen-marks) (4)
 - [Settings](#settings) (16)
 - [Menus](#menus) (6)
-- [When something is off](#when-something-is-off) (14)
+- [When something is off](#when-something-is-off) (15)
 - [Updates](#updates) (3)
 - [Windows](#windows) (6)
 
@@ -618,6 +618,12 @@
 `off-unsure` · Stops instead of clicking twice.
 
 <img src="screens/off-unsure.jpg" width="500" alt="Nothing changed after a click" />
+
+### Unsupported shortcut
+
+`off-shortcut` · Explain how to rephrase the request without rerunning it.
+
+<img src="screens/off-shortcut.jpg" width="500" alt="Unsupported shortcut" />
 
 ### Protected window
 

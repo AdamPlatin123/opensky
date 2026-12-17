@@ -103,6 +103,8 @@ A sheet that asks one question.
 
 The same sheet with a heading, one or two sentences and two buttons. For anything that went wrong or needs a decision that isn’t an approval. Left is the quiet choice, right is the way forward. No icon and no red.
 
+A rejected shortcut uses the notice sheet with one dismissal button. See `off-shortcut`.
+
 ## Reply
 
 The sidebar sits at the right of the work area. Pending drafts remain in memory until sent, removed, edited or the app quits. It never advances on its own. Playback only moves a text cursor. See `bar-rail`, `bar-rail-play` and `bar-rail-empty`.

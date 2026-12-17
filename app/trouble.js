@@ -7,6 +7,7 @@ const retry = { label: "Try again", act: "retry" };
 const another = { label: "Use another AI", act: "setup:ai" };
 
 function kind(message, connection) {
+  if (message === "Unsupported shortcut") return "shortcut";
   if (/microphone/i.test(message)) return "microphone";
   if (/Accessibility in Settings/.test(message)) return "access";
   if (/Windows blocked input/.test(message)) return "protected";
@@ -49,6 +50,11 @@ function trouble(message, { connection, platform, tr, original = message }) {
   );
   const id = kind(original, connection);
   const pages = {
+    shortcut: {
+      title: "That shortcut isn’t supported",
+      text: "Check the current window, then ask for the action by name. For example, say “Refresh this page”.",
+      right: dismiss("OK"),
+    },
     microphone: {
       title: "Opensky can’t hear you",
       text: "Check that the microphone is on and that Opensky may use it. You can still type.",
