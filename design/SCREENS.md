@@ -2,13 +2,13 @@
 
 # Every screen
 
-104 screens. Open [the prototype](prototype.html) in a browser to use them, or add a name to its address to go straight to one, such as `prototype.html#ask-send`. [FLOWS.md](FLOWS.md) explains the order, and [DESIGN.md](../DESIGN.md) the rules.
+107 screens. Open [the prototype](prototype.html) in a browser to use them, or add a name to its address to go straight to one, such as `prototype.html#ask-send`. [FLOWS.md](FLOWS.md) explains the order, and [DESIGN.md](../DESIGN.md) the rules.
 
 - [Setup](#setup) (8)
 - [Choose your AI](#choose-your-ai) (15)
 - [Permissions](#permissions) (5)
 - [Practice](#practice) (5)
-- [The bar](#the-bar) (14)
+- [The bar](#the-bar) (17)
 - [Asking first](#asking-first) (8)
 - [On screen marks](#on-screen-marks) (4)
 - [Settings](#settings) (16)
@@ -290,6 +290,24 @@
 `bar-tasks-reading` · Read the whole answer, copy or collapse it.
 
 <img src="screens/bar-tasks-reading.jpg" width="500" alt="Wide reply" />
+
+### Pinned tasks
+
+`bar-rail` · Send one queued draft at a time.
+
+<img src="screens/bar-rail.jpg" width="500" alt="Pinned tasks" />
+
+### Text replay
+
+`bar-rail-play` · Pause or scrub without running steps.
+
+<img src="screens/bar-rail-play.jpg" width="500" alt="Text replay" />
+
+### Empty queue
+
+`bar-rail-empty` · Do not replace an unfinished draft.
+
+<img src="screens/bar-rail-empty.jpg" width="500" alt="Empty queue" />
 
 ### Recording
 

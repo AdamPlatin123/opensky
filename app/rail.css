@@ -1,0 +1,279 @@
+.rail {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 15px 14px;
+  background: linear-gradient(
+    155deg,
+    var(--color-surface-top),
+    var(--color-surface-bottom) 74%
+  );
+  color: var(--color-text);
+  font-size: var(--size-label);
+  text-align: left;
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.rail .r-head,
+.rail .r-tabs,
+.rail .r-actions,
+.rail .r-line,
+.rail .r-remember,
+.rail .r-progress,
+.rail .r-controls,
+.desk .rail-pin {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rail svg.i,
+.desk .rail-pin svg.i {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.rail .r-head {
+  padding: 16px 0 2px;
+}
+.rail .r-heading {
+  min-width: 0;
+  flex: 1;
+}
+.rail .r-heading b {
+  font-size: var(--size-heading);
+}
+.rail .r-caption,
+.rail .r-model,
+.rail .r-time,
+.rail .r-index,
+.desk .rail-pin {
+  font-size: var(--size-caption);
+  font-weight: 400;
+  color: var(--color-text-2);
+}
+.rail .r-model {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 3px;
+}
+.rail .r-badge {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-tile);
+  background: linear-gradient(145deg, var(--color-sky), var(--color-indigo));
+}
+.rail .r-badge svg.i {
+  width: 22px;
+  height: 22px;
+}
+.rail .r-tabs {
+  gap: 16px;
+  border-bottom: 1px solid var(--color-line);
+}
+.rail .r-tabs button {
+  padding: 7px 1px 10px;
+  color: var(--color-text-2);
+  border-bottom: 2px solid transparent;
+}
+.rail .r-tabs [aria-pressed="true"] {
+  font-weight: 650;
+  color: var(--color-text);
+  border-color: var(--color-ice);
+}
+.rail .r-tabs span {
+  margin-left: 7px;
+  background: var(--color-fill);
+  font-size: var(--size-caption);
+  padding: 1px 6px;
+  border-radius: var(--radius-small);
+}
+.rail .r-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.rail .r-card {
+  padding: 13px;
+  background: var(--color-well);
+  border-radius: var(--radius-tile);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+.rail .r-card:first-child {
+  background: linear-gradient(130deg, var(--color-fill), var(--color-well));
+}
+.rail .r-title {
+  user-select: text;
+  flex: 1;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  min-width: 0;
+  line-height: 1.5;
+}
+.rail .r-index {
+  color: var(--color-ice);
+  font-variant-numeric: tabular-nums;
+}
+.rail .r-actions {
+  margin-top: 12px;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.rail .r-actions button,
+.rail .r-controls button,
+.rail .r-head button,
+.desk .rail-pin,
+.rail .r-remember {
+  min-height: 31px;
+  padding: 5px 10px;
+  background: var(--color-fill);
+  border-radius: var(--radius-control);
+  font-size: var(--size-caption);
+}
+.rail .r-actions .r-primary {
+  margin-right: auto;
+  background: var(--color-primary);
+  color: var(--color-on-light);
+  font-weight: 620;
+}
+.rail button:hover:not(:disabled),
+.desk .rail-pin:hover {
+  box-shadow: inset 0 0 0 1px var(--color-outline);
+}
+.rail button:disabled {
+  opacity: 0.52;
+}
+.rail .r-remember {
+  margin-top: auto;
+  justify-content: space-between;
+  text-align: left;
+  flex: none;
+}
+.rail .r-remember b {
+  color: var(--color-ice);
+}
+.rail .r-clock {
+  margin: 14px 0 6px;
+}
+.rail .r-clock input {
+  width: 100%;
+  accent-color: var(--color-ice);
+}
+.rail .r-controls {
+  justify-content: space-between;
+}
+.rail .r-time {
+  font-variant-numeric: tabular-nums;
+}
+.rail .r-step {
+  padding: 6px 0;
+  position: relative;
+  color: var(--color-text-2);
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.rail .r-step::before {
+  content: "";
+  height: 7px;
+  width: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--color-off);
+  flex: none;
+}
+.rail .r-step[aria-current="step"] {
+  color: var(--color-ice);
+  font-weight: 620;
+}
+.rail .r-step[aria-current="step"]::before {
+  background: var(--color-ice);
+  box-shadow: 0 0 9px var(--color-glow);
+}
+.rail .r-result {
+  border-top: 1px solid var(--color-line);
+  margin-top: 10px;
+  padding-top: 10px;
+  line-height: 1.55;
+  user-select: text;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.rail .r-empty {
+  display: grid;
+  gap: 9px;
+  padding: 19px;
+  background: var(--color-well);
+  border-radius: var(--radius-tile);
+}
+.rail .r-empty b {
+  font-size: var(--size-heading);
+}
+.rail .r-empty button {
+  padding: 8px;
+  text-align: left;
+  color: var(--color-ice);
+  border-radius: var(--radius-control);
+}
+.rail .r-note {
+  color: var(--color-warn);
+  font-size: var(--size-caption);
+}
+.desk .rail-pin {
+  margin-left: auto;
+  color: var(--color-text);
+}
+.desk .rail-pin + kbd {
+  margin-left: 0;
+}
+#bar.pinned {
+  display: flex;
+  flex-direction: column;
+  transition: none;
+}
+.pinned #command {
+  flex: none;
+}
+.pinned #sheet {
+  flex: none;
+  max-height: 40% !important;
+}
+.pinned #settings {
+  flex: 1;
+  min-height: 0;
+}
+.pinned #prompt {
+  min-width: 0;
+}
+.pinned #rail {
+  border-top: 1px solid var(--color-line);
+}
+.pinned #sheet:has(> .reader) > .reply {
+  max-height: 160px;
+}
+.pinned #sheet:has(> .expanded) > .reply {
+  max-height: 280px;
+}
+.pinned #sheet:has(> .expanded) {
+  max-height: 64% !important;
+}
+.pinned #queue-add {
+  color: var(--color-ice);
+}
+.pinned #tasks {
+  display: none;
+}
+.pinned #gear {
+  width: 30px;
+  opacity: 1;
+  margin-left: 0;
+}
+.pinned #rail:focus-visible {
+  outline-offset: -3px;
+}

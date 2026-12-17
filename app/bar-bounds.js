@@ -6,7 +6,23 @@ const compact = { width: 240, height: 42 };
 // Dragging either size establishes a new anchor on the current display.
 class BarBounds {
   // At fractional scale Electron can report a larger size than we set.
-  fit(screen, current, size = this.last ?? current) {
+  fit(screen, current, size = this.last ?? current, pinned = this.pinned) {
+    // Keep the floating anchor separate from the right-hand work area.
+    if (pinned) {
+      this.pinned = true;
+      const area = screen.getDisplayMatching(current).workArea;
+      const width = Math.min(368, area.width);
+      return {
+        x: area.x + area.width - width,
+        y: area.y + 8,
+        width,
+        height: Math.max(compact.height, area.height - 24),
+      };
+    }
+    if (this.pinned) {
+      this.pinned = false;
+      current = this.last ?? current;
+    }
     const { bounds, workArea } = screen.getDisplayMatching(current);
     // Electron can return a display even when the bar's screen is gone.
     if (

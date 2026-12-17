@@ -54,6 +54,15 @@ const secondary = {
   workArea: area,
 };
 
+test("pin follows the usable right edge without moving the floating anchor", () => {
+  const bar = new BarBounds();
+  const screen = { getDisplayMatching: () => primary };
+  const initial = bar.place(primary.workArea, null);
+  const dock = bar.fit(screen, initial, compact, true);
+  assert.deepEqual(dock, { x: 1552, y: 8, width: 368, height: 1016 });
+  assert.deepEqual(bar.fit(screen, { ...dock, width: 369 }), dock);
+  assert.deepEqual(bar.fit(screen, dock, compact, false), initial);
+});
 test("display changes don't grow the bar when Windows rounds its bounds", () => {
   const bar = new BarBounds();
   const screen = { getDisplayMatching: () => primary };

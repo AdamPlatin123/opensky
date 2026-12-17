@@ -329,6 +329,30 @@ const korean = {
   "The local model isn’t part of this version of Opensky.":
     "이 버전의 Opensky에는 로컬 모델이 포함되어 있지 않습니다.",
   "I couldn’t locate that control.": "해당 항목을 찾을 수 없습니다.",
+  "Added to queue": "대기열에 추가됨",
+  "The queue is full.": "대기열이 가득 찼습니다.",
+  "Move up": "위로",
+  "Remove draft": "제거",
+  Sent: "요청 보냄",
+  Finished: "완료",
+  "Replay position": "재생 위치",
+  "Pause playback": "일시 정지",
+  Play: "재생",
+  "No tasks yet": "작업 없음",
+  "Enable history before sending a typed task. Only the last 12 are kept in memory.":
+    "먼저 기록을 켜세요. 입력한 최근 작업 12개만 메모리에 보관합니다.",
+  "Ready for a task": "작업 추가",
+  "Type a prompt and use the plus button to queue it here.":
+    "입력한 뒤 더하기 버튼으로 추가하세요.",
+  Unpin: "고정 해제",
+  Queue: "대기열",
+  Replay: "다시 보기",
+  "Send one at a time. Ctrl + Enter adds a draft.":
+    "한 번에 하나씩 보냅니다. Ctrl + Enter로 추가합니다.",
+  "Playback shows text only. No actions run.":
+    "텍스트만 재생하며 작업을 실행하지 않습니다.",
+  "Pin sidebar": "사이드바 고정",
+  "Add to queue": "대기열 추가",
   Tasks: "작업",
   Expand: "확대",
   Collapse: "축소",
@@ -1074,6 +1098,30 @@ const simplifiedChinese = {
   "The local model isn’t part of this version of Opensky.":
     "此版本的 Opensky 不包含本地模型。",
   "I couldn’t locate that control.": "找不到该控件。",
+  "Added to queue": "已加入队列",
+  "The queue is full.": "队列已满，最多保留 12 项。",
+  "Move up": "上移",
+  "Remove draft": "移除",
+  Sent: "已发送",
+  Finished: "已完成",
+  "Replay position": "回放位置",
+  "Pause playback": "暂停回放",
+  Play: "播放",
+  "No tasks yet": "还没有记录",
+  "Enable history before sending a typed task. Only the last 12 are kept in memory.":
+    "先开启记录，再发送文字任务。只在内存保留最近 12 条。",
+  "Ready for a task": "从一条指令开始",
+  "Type a prompt and use the plus button to queue it here.":
+    "输入指令后，点加号放入队列。",
+  Unpin: "取消固定",
+  Queue: "任务队列",
+  Replay: "任务回放",
+  "Send one at a time. Ctrl + Enter adds a draft.":
+    "Ctrl + Enter 加入队列。逐条发送，不自动执行。",
+  "Playback shows text only. No actions run.":
+    "只回放文字和时间，不会重复操作。",
+  "Pin sidebar": "固定侧栏",
+  "Add to queue": "加入队列",
   Tasks: "任务工作台",
   Expand: "展开阅读",
   Collapse: "收起",
@@ -1858,6 +1906,30 @@ const traditionalChinese = {
   "The local model isn’t part of this version of Opensky.":
     "此版本的 Opensky 不包含本機模型。",
   "I couldn’t locate that control.": "找不到該控制項。",
+  "Added to queue": "已加入佇列",
+  "The queue is full.": "佇列已滿，最多保留 12 項。",
+  "Move up": "上移",
+  "Remove draft": "移除",
+  Sent: "已送出",
+  Finished: "已完成",
+  "Replay position": "回放位置",
+  "Pause playback": "暫停回放",
+  Play: "播放",
+  "No tasks yet": "還沒有紀錄",
+  "Enable history before sending a typed task. Only the last 12 are kept in memory.":
+    "先開啟紀錄，再傳送文字任務。僅在記憶體保留最近 12 筆。",
+  "Ready for a task": "從一條指令開始",
+  "Type a prompt and use the plus button to queue it here.":
+    "輸入指令後，點加號放入佇列。",
+  Unpin: "取消固定",
+  Queue: "任務佇列",
+  Replay: "任務回放",
+  "Send one at a time. Ctrl + Enter adds a draft.":
+    "Ctrl + Enter 加入佇列。逐筆送出，不自動執行。",
+  "Playback shows text only. No actions run.":
+    "僅回放文字與時間，不會重複操作。",
+  "Pin sidebar": "固定側欄",
+  "Add to queue": "加入佇列",
   Tasks: "任務工作台",
   Expand: "展開閱讀",
   Collapse: "收合",

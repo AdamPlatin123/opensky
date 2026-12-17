@@ -826,9 +826,9 @@ handle("testAccess", async () => {
   return state;
 });
 const layout = new BarBounds();
-function position(size) {
+function position(size, pinned) {
   const bounds = bar.getBounds();
-  const next = layout.fit(screen, bounds, size);
+  const next = layout.fit(screen, bounds, size, pinned);
   if (Object.keys(next).some((key) => next[key] !== bounds[key]))
     bar.setBounds(next);
   // macOS draws the shadow from the shape of the window's contents.
@@ -1578,7 +1578,7 @@ const links = {
 handle("getKey", (id) => {
   if (Object.hasOwn(links, id)) return shell.openExternal(links[id]);
 });
-ipcMain.on("resize", (event, width, height) => {
+ipcMain.on("resize", (event, width, height, pinned) => {
   if (
     !bar ||
     bar.isDestroyed() ||
@@ -1587,7 +1587,7 @@ ipcMain.on("resize", (event, width, height) => {
     !Number.isFinite(height)
   )
     return;
-  position({ width, height });
+  position({ width, height }, pinned === true);
 });
 ipcMain.on("stop", (event, reason) => {
   if (setup?.trial) return setup.failedTrial();

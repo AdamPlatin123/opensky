@@ -216,6 +216,7 @@ tasks = (() => {
           "h3",
           null,
           tr("Start a draft"),
+          rail?.pinButton(),
           h("kbd", null, prefs.platform === "darwin" ? "⌘ J" : "Ctrl + J"),
         ),
         h(
@@ -271,12 +272,14 @@ tasks = (() => {
     if (
       current?.prompt &&
       result &&
-      ["done", "reply"].includes(result.kind) &&
+      ["done", "reply", "stopped"].includes(result.kind) &&
       typeof result.text === "string"
     ) {
       recent.unshift({
         ...current,
         result: result.text,
+        stopped: result.kind === "stopped",
+        ms: Math.round(performance.now() - current.start),
         duration: duration(current.start),
       });
       if (recent.length > 12) recent.pop();
@@ -288,6 +291,16 @@ tasks = (() => {
   }
   return {
     dismiss,
+    get list() {
+      return recent;
+    },
+    get keeping() {
+      return keep;
+    },
+    clearOrEnable() {
+      keep = !keep;
+      recent.length = 0;
+    },
     reader,
     expanded: () => !!sheet.querySelector(":scope > .reader.expanded"),
     updateReader(text) {
@@ -346,6 +359,8 @@ tasks = (() => {
       )
         dismiss();
       if (name === "end") return finish(data);
+      if (name === "reset" && current?.prompt && busy)
+        return finish({ kind: "stopped", text: tr("Stopped") });
       if (
         name === "reset" ||
         name === "draft" ||
@@ -370,7 +385,11 @@ tasks = (() => {
           step !== current.steps.at(-1)?.text &&
           current.steps.length < 20
         )
-          current.steps.push({ text: step, at: duration(current.start) });
+          current.steps.push({
+            text: step,
+            at: duration(current.start),
+            ms: Math.round(performance.now() - current.start),
+          });
       }
     },
   };

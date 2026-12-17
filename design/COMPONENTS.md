@@ -105,6 +105,8 @@ The same sheet with a heading, one or two sentences and two buttons. For anythin
 
 ## Reply
 
+The sidebar sits at the right of the work area. Pending drafts remain in memory until sent, removed, edited or the app quits. It never advances on its own. Playback only moves a text cursor. See `bar-rail`, `bar-rail-play` and `bar-rail-empty`.
+
 A finished answer has a copy action and a larger reading layout. Expanding keeps the same content and scroll container. See `bar-tasks-reading`.
 
 The optional Tasks sheet opens from the idle bar with the history button or Ctrl/Cmd+J. Drafts require Send. Only opt-in typed requests and final results are kept, for up to 12 tasks in this window. Switching off clears them. Esc returns to the prompt. See `bar-tasks`, `bar-tasks-saved` and `bar-tasks-draft`.

@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="ui.css" />
     <link rel="stylesheet" href="bar.css" />
     <link rel="stylesheet" href="tasks.css" />
+    <link rel="stylesheet" href="rail.css" />
   </head>
   <body>
     <main id="bar" class="surface">
@@ -26,6 +27,7 @@
           spellcheck="false"
           aria-label="Ask Opensky"
         />
+        <button class="rnd" type="button" id="queue-add" hidden></button>
         <span id="words" dir="auto" hidden></span>
         <span id="elapsed" hidden></span>
         <i id="mark" class="st" hidden></i>
@@ -63,6 +65,7 @@
       </form>
       <section id="sheet" hidden></section>
       <section id="settings" hidden></section>
+      <aside id="rail" class="rail" hidden></aside>
     </main>
     <div id="live" class="sr" role="status"></div>
     <template id="landscape"
@@ -115,5 +118,6 @@
     <script src="bar.js"></script>
     <script src="settings.js"></script>
     <script src="tasks.js"></script>
+    <script src="rail.js"></script>
   </body>
 </html>

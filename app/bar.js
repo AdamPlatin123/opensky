@@ -7,6 +7,7 @@ $("go").append(draw("mic"));
 $("stop").append(draw("stop"));
 
 let tasks,
+  rail,
   prefs,
   // What the bar is doing. Only the main process changes it, except for a
   // voice session that is starting here.
@@ -63,6 +64,20 @@ function resize(width, height) {
   sky.send("resize", width, height);
 }
 function fit() {
+  if (rail?.pinned) {
+    clearTimeout(shrink);
+    panel.style.width = "100vw";
+    panel.style.height = "100vh";
+    if (!size.pinned) {
+      size = { width: 368, height: screen.availHeight, pinned: true };
+      sky.send("resize", 368, screen.availHeight, true);
+    }
+    return;
+  }
+  if (size.pinned) {
+    panel.style.height = "";
+    size = { width: 0, height: 0 };
+  }
   const width = wantedWidth();
   panel.style.width = width + "px";
   const height = panel.offsetHeight;
@@ -119,6 +134,7 @@ function refresh() {
   if (mode === "listening") wave.start();
   else wave.stop();
   tasks?.refresh();
+  rail?.refresh();
   fit();
 }
 function show(next, text = "") {
@@ -419,6 +435,7 @@ async function beginVoice(automatic = false) {
 $("stop").onclick = () => sky.send("stop");
 $("carry").onclick = () => sky.send("next", "carry");
 document.onkeydown = (e) => {
+  if (!e.isComposing && rail?.shortcut(e)) return;
   if (!e.isComposing && tasks?.shortcut(e)) return;
   if (e.isComposing || e.key !== "Escape") return;
   if (!$("settings").hidden) settingsBack();
